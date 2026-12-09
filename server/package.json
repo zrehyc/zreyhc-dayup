@@ -1,0 +1,7 @@
+{
+  "name": "dayup-server",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "dayup 项目后端：B 站信息抓取 + AI 转发"
+}

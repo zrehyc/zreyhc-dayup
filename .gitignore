@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 密钥：绝对不能提交
+.env
+*.local
+
+# 参考项目的解包副本：第三方代码，不纳入版本管理
+.inspect/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 构建缓存，不进库
+.cache/
