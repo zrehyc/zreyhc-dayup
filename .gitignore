@@ -15,3 +15,5 @@ Thumbs.db
 
 # 构建缓存，不进库
 .cache/
+
+server/
