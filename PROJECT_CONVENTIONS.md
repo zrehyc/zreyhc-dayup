@@ -146,7 +146,7 @@ dayup/
 4. 不加依赖；确需引入先申请（V1 原则上一律不加）。
 5. 禁止过度设计：不加图表库、不加多语言、不加主题编辑器、不做后端。
 6. 交付前逐条自检验收标准。
-7. Git：各包在自己的分支做，合并由主会话执行。
+7. Git：单人单会话时直接在 `main` 上做，**每个包结束提交一次并打 tag**（`p1-done`、`p2-done`…）；真的多会话并行时再为每个包开分支，合并由主会话执行。
 
 ---
 
@@ -179,5 +179,6 @@ dayup/
 | Gradle 缓存 | `E:\dsh\dayup\.cache\gradle`（`GRADLE_USER_HOME`），不进 git |
 | 版本 | Capacitor 9.1.1 / AGP 9.4.1 / Gradle 9.8.2 / compileSdk 37 / minSdk 26 |
 | 国内网络 | `android/build.gradle` 已前置阿里云镜像；Gradle 发行包走腾讯云镜像 |
+| 远程仓库 | `https://github.com/zrehyc/zreyhc-dayup.git`（主分支 `main`） |
 
 **注意**：`cap add android` 重建工程会丢掉镜像与超时配置；`android/` 当生成物看，别手改包名与应用名。
