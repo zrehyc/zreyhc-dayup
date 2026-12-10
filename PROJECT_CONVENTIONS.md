@@ -46,6 +46,7 @@ dayup/
     js/views/schedule.js       # 日程安排（发卡片 + 标签池）
     js/views/record.js         # 记录柱状图
     js/views/settings.js       # 设置
+    js/core/ics.js             # ICS 解析与导入（P6）
     styles/tokens.css          # 设计令牌（颜色/字号/间距/圆角）—— 唯一色值来源
     styles/main.css            # 全局重置、导航、通用组件
     styles/{home,task,schedule,record,settings}.css
@@ -76,6 +77,9 @@ dayup/
 | P3 日程安排 | `js/views/schedule.js`、`styles/schedule.css` |
 | P4 确认与记录 | `js/views/record.js`、`styles/record.css` |
 | P5 任务与设置 | `js/views/task.js`、`js/views/settings.js`、对应 css |
+| P6 ICS 导入 | `js/core/ics.js`、首启动导入弹窗；在 `settings.js` 挂入口（改这一处要与 P5 说明） |
+
+> 2026-12-10 放宽：**P2 可改** `android/app/src/main/AndroidManifest.xml`（锁竖屏）与 `package.json`（加 `@capacitor/app` 拦返回键）；其余 `android/` 一律不碰。
 
 硬规则：
 1. 全项目只能有一个 `index.html`，禁止第二套入口。
@@ -108,7 +112,7 @@ dayup/
 
 - 全中文；不用“请”“您”等生硬敬语，语气像同学之间说话。
 - 空状态必须给“下一步怎么做”，例如“还没有标签，先加一个‘高数’”。
-- 失败/拦截提示要说清原因与动作，例如“这节还没结束，等 20:40 后再确认”。
+- 失败/拦截提示要说清原因与动作，例如“这节还没结束，等 22:00 后再确认”。
 
 ---
 
@@ -121,11 +125,12 @@ dayup/
 ### P2 设计体系 + 地基 + 首页课表
 `tokens.css` + 基础组件；`store/router/ui/util`；首页大课表（固定课蓝、已排红、完成绿、空格白）、切日。
 首次初始化只写默认 5 个 `periods`，**不预置示例数据**；验收需要颜色样本时临时手工写入，交付前清掉。
-`main.css` 一次做掉安全区（`viewport-fit=cover` + `env(safe-area-inset-*)`）与锁竖屏。
+`main.css` 一次做掉安全区（`viewport-fit=cover` + `env(safe-area-inset-*)`）、锁竖屏（`AndroidManifest.xml`）与返回键（`@capacitor/app`，非首页回首页、首页退出）。
+同时支持 `timetable` 的三个新字段：`from` / `to` / `except`。
 验收：`V1_SPEC.md` 验收项 1、8 通过。
 
 ### P3 日程安排
-标签池增改；发卡片逐格填明天；跳过；固定课不弹卡；「今天停课」。
+标签池增改；发卡片逐格填明天（上一张 / 跳过）；固定课不弹卡；不做「今天停课」。
 验收：验收项 2 通过。
 
 ### P4 确认与记录
@@ -136,11 +141,15 @@ dayup/
 严格任务 CRUD、开始时间置顶、截止排序、逾期标红；设置（作息表、周课表、清空、关于）；打包 release APK。
 验收：验收项 6、7；APK 可安装。
 
+### P6 ICS 导入
+解析 `.ics`（只取星期 / 节次 / 生效范围 / 停课日 / 课名 / 地点）、首启动导入弹窗、设置页入口、清空重导。
+验收：验收项 9。
+
 ---
 
 ## 8. 并行纪律
 
-1. 契约先行：P2 交付骨架后才开 P3/P4/P5。
+1. 契约先行：P2 交付骨架后才开 P3/P4/P5/P6。
 2. 只动自己名下的文件；跨文件改动先说明。
 3. 数据只走 store；模块之间不共享内存状态。
 4. 不加依赖；确需引入先申请（V1 原则上一律不加）。

@@ -62,7 +62,9 @@ android/local.properties
 | `web/styles/main.css` | 重置、导航、按钮、弹窗、抽屉、toast、空状态、安全区 |
 | `web/js/views/home.js`、`web/styles/home.css` | 首页课表 |
 
-**绝对不要动：** `android/`、`capacitor.config.json`、`package.json`、`server/`、`.inspect/`，以及 `task / schedule / record / settings` 四个视图的 js/css（P3–P5 的，一个都别建）。
+**绝对不要动：** `capacitor.config.json`、`server/`、`.inspect/`，以及 `task / schedule / record / settings` 四个视图的 js/css（P3–P5 的，一个都别建）。
+
+**2026-12-10 放宽的两处（只限这两个文件）：** `android/app/src/main/AndroidManifest.xml`（MainActivity 加 `android:screenOrientation="portrait"` 锁竖屏）和 `package.json`（加 `@capacitor/app`，用于拦返回键）。除此之外 `android/` 一律不碰。改完先 `npm run cap:sync` 再 `npm run android:debug`。
 
 ---
 
@@ -71,7 +73,7 @@ android/local.properties
 1. **`tokens.css`**：`DESIGN.md` 第 2/3/4 节的色值、字号、间距、阴影全部落成 CSS 变量。
 2. **`main.css`**：重置、底部导航、按钮、弹窗、底部抽屉、toast、空状态、安全区、锁竖屏相关样式。
 3. **`util.js`**：`uid()`、日期/时间/分钟格式化、**全项目唯一的 `today()`**。
-4. **`store.js`**：读写 `localStorage['dayup.db.v1']`，严格按 `V1_SPEC.md` 第 5 节；只暴露 `get()` / `update()`；首次启动只写默认 5 个 `periods`。
+4. **`store.js`**：读写 `localStorage['dayup.db.v1']`，严格按 `V1_SPEC.md` 第 5 节；只暴露 `get()` / `update()`；首次启动只写默认 **7 个** `periods`（7 大节：08:00–09:35 / 10:05–11:40 / 14:00–15:35 / 16:05–17:40 / 18:40–20:15 / 20:25–22:00 / 22:05–22:30）和 `onboarded: false`。`timetable` 条目已含 `from` / `to` / `except` 三个新字段（见 `FEATURE_SPEC.md` 3.1），P2 必须能读写，缺字段按 `null` / `[]` 补齐。
 5. **`router.js`**：视图注册与切换；底部 5 个 tab 由注册表推出，视图内禁止自绘 tab；未注册视图显示统一最小占位。
 6. **`ui.js`**：`toast()` / `confirm()` / 空状态。
 7. **`home.js` + `home.css`**：今天的大课表（蓝/红/绿/灰/白）、左右切日、顶部提示条、当前节 2px 琥珀外框、点格子出**只读**详情抽屉。
@@ -99,6 +101,9 @@ android/local.properties
 - 零框架、零构建、零依赖；不引图片、不引字体、不发网络请求。
 - “今天”只能来自 `util` 里那一个函数，任何文件不许自己 `new Date()` 判断日期。
 - 点格子的抽屉 P2 **只读**，不接“完成/未完成”（那是 P4）。
+- 返回键：非首页回首页、首页退出；用 `@capacitor/app`，除它之外不加任何依赖。
+- 数据契约已含 `timetable.from / to / except` 与 `settings.onboarded`，P2 初始化必须写 `onboarded: false`。
+- 首启动「导入课表」弹窗属 P6，P2 不做，只留钩子位置。
 - 开发预览必须起静态服务器（`python -m http.server 8080` → `http://localhost:8080/web/`），**不能双击 `index.html`**（ES Module 在 `file://` 下被 CORS 拦）。
 
 ---
@@ -130,7 +135,7 @@ android/local.properties
 })();
 ```
 
-跑完应看到：p1 蓝、p2 绿、p3 蓝、p5 红、p4 白。
+跑完应看到：p1 蓝、p2 绿、p3 蓝、p5 红，其余（p4 / p6 / p7）白。
 
 ---
 
@@ -150,7 +155,7 @@ android/local.properties
 
 | # | 项 | 通过条件 |
 |---|---|---|
-| 1 | 首页 | 今天 5 大节全显示；固定课蓝、已排红、完成绿、未完成/过期灰、空格白；切日正常 |
+| 1 | 首页 | 今天 7 大节全显示；固定课蓝、已排红、完成绿、未完成/过期灰、空格白；切日正常 |
 | 8 | 数据 | 刷新 / 杀进程再开，数据还在 |
 
 ---
