@@ -52,7 +52,7 @@
 | 首页一屏 | 不锁死：`flex:1` + 单格 `min-height:64`，超出允许滚动 |
 | 角标字号 | 仅状态角标允许 11px（`--fs-xs`），其余文字 ≥12px |
 | 屏幕方向 | 锁竖屏 |
-| 首次数据 | 不预置示例数据，只写默认 5 个 `periods` |
+| 首次数据 | 不预置示例数据，默认 `periods` 见 2026-12-10 裁决（7 大节） |
 | 当前节标记 | 2px 琥珀外框，不占左侧状态色条位置 |
 | 过期 vs 未完成 | 同为灰，不做视觉区分，差别只在能否点击 |
 
@@ -72,6 +72,10 @@
 | 周课表 | 只显示今天生效的课；导入的课可改课名/地点，日期只读 |
 | 安卓 | 放宽 P2 边界：可改 Manifest 锁竖屏 + `package.json` 加 `@capacitor/app` |
 
+**2026-12-10 深夜第二轮裁决（18 条，全文见 `FEATURE_SPEC.md` §10.33–10.50）：**
+
+提示条三段优先级（`N` 含逾期）/ 任务 `title`+`dueDate` 必填、`startAt` 可空 / **截止只到日、不显示时刻** / 清空数据连标签池全清 / 过期格可点开只读抽屉 / 卡片 `M` = 本次弹卡数 / 柱状图柱顶纯分钟数、标签 4 字截断 / ICS 冲突删 `pending` 保 `done`、无 `UNTIL` 记 `null` / `util.now()` 唯一时间入口、不做假时间 / 首页时间跳变刷新（回前台 + 每分钟）/ `ui.drawer`+`ui.picker` 归 P2 / P4 用 `home.setCellFooter` 不改 `home.js` / 真机不塞五色样本，但 bootCount 必须在删它之前验
+
 ## 5. 当前状态
 
 | 项 | 状态 |
@@ -85,7 +89,7 @@
 
 ## 6. 我现在要做什么（按顺序）
 
-1. **P1 真机验收（5 分钟）**：装 `android/app/build/outputs/apk/debug/app-debug.apk` → 打开看“启动次数：1” → 强行停止 → 再开看是否变 2。不变就说明 WebView 的 localStorage 不持久，要回头处理。
+1. **P1 真机验收（5 分钟，必须在 P2 删掉 bootCount 之前做）**：装 `android/app/build/outputs/apk/debug/app-debug.apk` → 打开看“启动次数：1” → 强行停止 → 再开看是否变 2。不变就说明 WebView 的 localStorage 不持久，要回头处理。
 2. **提交文档改动**：`git add . && git commit -m "docs: ..." && git push`（工作区若有未提交改动）。
 3. **开 P2 会话**（设计体系 + 地基 + 首页课表 + 锁竖屏 + 返回键），只开这一个，不并行。
 4. **P2 交付后**：P3 / P4 / P5 / P6 可并行；P6 依赖 P2 的 `store` 契约与 `timetable` 新字段。

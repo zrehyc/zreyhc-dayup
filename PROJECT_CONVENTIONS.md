@@ -2,7 +2,7 @@
 
 > 所有子会话开工前必读。
 > **做什么**看 `V1_SPEC.md`；**怎么干**看本文件。两者冲突时，需求以 `V1_SPEC.md` 为准。
-> 最后更新：2026-12-07
+> 最后更新：2026-12-10（P2 交付 `ui.drawer` / `ui.picker` / `home.setCellFooter`；P4 不改 `home.js`）
 
 ---
 
@@ -80,6 +80,7 @@ dayup/
 | P6 ICS 导入 | `js/core/ics.js`、首启动导入弹窗；在 `settings.js` 挂入口（改这一处要与 P5 说明） |
 
 > 2026-12-10 放宽：**P2 可改** `android/app/src/main/AndroidManifest.xml`（锁竖屏）与 `package.json`（加 `@capacitor/app` 拦返回键）；其余 `android/` 一律不碰。
+> 2026-12-10 深夜裁决：**P4 的确认按钮不写进 `home.js`**。P2 在 `home.js` 暴露 `home.setCellFooter(fn)` 扩展点，P4 在 `record.js` 注册回调即可，P4 仍不改 `home.js`。
 
 硬规则：
 1. 全项目只能有一个 `index.html`，禁止第二套入口。
@@ -124,8 +125,10 @@ dayup/
 
 ### P2 设计体系 + 地基 + 首页课表
 `tokens.css` + 基础组件；`store/router/ui/util`；首页大课表（固定课蓝、已排红、完成绿、空格白）、切日。
-首次初始化只写默认 5 个 `periods`，**不预置示例数据**；验收需要颜色样本时临时手工写入，交付前清掉。
+首次初始化只写默认 **7 个** `periods`（7 大节，见 `V1_SPEC.md` §5），**不预置示例数据**；验收需要颜色样本时临时手工写入，交付前清掉。
 `main.css` 一次做掉安全区（`viewport-fit=cover` + `env(safe-area-inset-*)`）、锁竖屏（`AndroidManifest.xml`）与返回键（`@capacitor/app`，非首页回首页、首页退出）。
+`ui.js` 除 `toast / confirm / emptyState` 外，**还要交付通用底部抽屉 `ui.drawer()` 与列表选择器 `ui.picker()`**（P3/P4/P5 共用，不许各页自绘，形状见 `FEATURE_SPEC.md` 2.3）；`home.js` 暴露 `home.setCellFooter(fn)` 供 P4 挂按钮。
+`util.js` 提供全项目唯一的 `today()` 与 `now()`。
 同时支持 `timetable` 的三个新字段：`from` / `to` / `except`。
 验收：`V1_SPEC.md` 验收项 1、8 通过。
 
