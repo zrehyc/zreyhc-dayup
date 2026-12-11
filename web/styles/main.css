@@ -1,0 +1,413 @@
+/* 全局样式：重置、骨架、顶栏、底部导航、按钮、弹窗、抽屉、选择器、toast、空状态、安全区
+   颜色 / 字号 / 间距一律用 tokens.css 的变量，本文件不出现任何十六进制或 rgba。 */
+
+/* —— 重置 —— */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--radius);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--border-w) solid var(--accent);
+  outline-offset: var(--border-w);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 页面骨架：内容区独立滚动，底部导航固定在下面 —— */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+/* —— 顶栏 —— */
+.topbar {
+  height: var(--h-topbar);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  background: var(--bg-sunken);
+  border-bottom: var(--border-w) solid var(--line-strong);
+}
+
+.topbar-title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 0 0 auto;
+}
+
+/* —— 底部导航（只由 router 生成） —— */
+.nav {
+  height: var(--h-nav);
+  flex: 0 0 auto;
+  display: flex;
+  background: var(--bg-sunken);
+  border-top: var(--border-w) solid var(--line-strong);
+}
+
+.nav-tab {
+  flex: 1;
+  min-height: var(--h-tap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  letter-spacing: 0.02em;
+}
+
+.nav-tab[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* —— 按钮：无圆角、2px 硬边、硬阴影，按下整体位移 —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--h-tap);
+  min-width: var(--h-tap);
+  padding: 0 var(--sp-4);
+  border: var(--border-w) solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn:active {
+  transform: translate(var(--press-x), var(--press-y));
+  box-shadow: none;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.block {
+  display: flex;
+  width: 100%;
+}
+
+/* 纯文字按钮：顶栏 ◀ ▶ [今天]、抽屉「关闭」 */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--h-tap);
+  min-width: var(--h-tap);
+  padding: 0 var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+
+.btn-text:active {
+  opacity: 0.6;
+}
+
+/* —— 提示条（首页顶部，只在有内容时出现） —— */
+.tip {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: var(--h-tip);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  background: var(--accent-bg);
+  border: 0;
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  text-align: left;
+}
+
+/* —— 输入框 —— */
+.input {
+  width: 100%;
+  min-height: var(--h-tap);
+  padding: 0 var(--sp-3);
+  border: var(--border-w) solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+/* —— 弹窗（居中） —— */
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  background: var(--mask);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 320px;
+  padding: var(--sp-4);
+  background: var(--bg);
+  border: var(--border-w) solid var(--line-strong);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.dialog-title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  margin-bottom: var(--sp-2);
+}
+
+.dialog-body {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+  margin-bottom: var(--sp-4);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+/* —— 底部抽屉与选择器（ui.drawer / ui.picker 专用） —— */
+.mask.bottom {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.drawer {
+  width: 100%;
+  max-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-top: var(--border-w) solid var(--line-strong);
+}
+
+.drawer-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--h-topbar);
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-4);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.drawer-actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+}
+
+/* 详情行：左标签右值 */
+.detail-row {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-1) 0;
+}
+
+.detail-label {
+  flex: 0 0 auto;
+  color: var(--ink-2);
+  min-width: 56px;
+}
+
+.detail-value {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.picker-list {
+  padding: 0;
+}
+
+.picker-item {
+  width: 100%;
+  height: var(--list-row);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  text-align: left;
+}
+
+.picker-item:active {
+  background: var(--bg-sunken);
+}
+
+.picker-item[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* —— toast：底部上浮，同屏只一条 —— */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--h-nav) + env(safe-area-inset-bottom) + var(--sp-4));
+  transform: translateX(-50%);
+  z-index: 1200;
+  max-width: calc(100% - var(--sp-6));
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--ink);
+  color: var(--bg);
+  border: var(--border-w) solid var(--line-strong);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  text-align: center;
+}
+
+/* —— 空状态 —— */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+}
+
+.empty-title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.empty-desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+/* —— 未注册视图的统一占位 —— */
+.placeholder {
+  padding: var(--sp-6) var(--sp-4);
+}
+
+.placeholder-title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  margin-bottom: var(--sp-2);
+}
+
+.placeholder-desc {
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}

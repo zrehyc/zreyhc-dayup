@@ -1,0 +1,56 @@
+/* 设计令牌：全项目唯一的色值 / 字号 / 间距 / 边框来源（DESIGN.md §2–§4，改色只改这里） */
+:root {
+  /* —— 底色 —— */
+  --bg: #F4F1E8;            /* 页面底色（暖米白） */
+  --bg-sunken: #EAE4D3;     /* 顶栏、底部导航、输入框底 */
+
+  /* —— 文字与线 —— */
+  --ink: #23201B;           /* 主文字、边框、硬阴影 */
+  --ink-2: #5A5346;         /* 次要文字、说明 */
+  --ink-3: #8C8574;         /* 占位、极次要 */
+  --line: #C9C2AE;          /* 格内细线（1px） */
+  --line-strong: #23201B;   /* 外框、强调边框（2px） */
+
+  /* —— 强调色（只给“今天 / 当前节 / 提示条”） —— */
+  --accent: #B07D2A;
+  --accent-bg: rgba(176, 125, 42, .10); /* 提示条底：accent 10% */
+
+  /* —— 状态色：文字 / 浅底（标签本身不配颜色） —— */
+  --blue-ink: #2F4E7A;  --blue-bg: #D9E2EF;   /* 固定课 */
+  --red-ink: #8E3B32;   --red-bg: #EFD9D4;    /* 已排、未确认 */
+  --green-ink: #45603A; --green-bg: #DCE6D2;  /* 已完成 */
+  --gray-ink: #6E6757;  --gray-bg: #E6E1D4;   /* 未完成 / 过期作废 */
+
+  /* —— 遮罩（弹窗、抽屉） —— */
+  --mask: rgba(35, 32, 27, .45);
+
+  /* —— 字号 / 行高 —— */
+  --fs-title: 20px; --lh-title: 26px;
+  --fs-h2: 17px;    --lh-h2: 22px;
+  --fs-body: 15px;  --lh-body: 21px;
+  --fs-sm: 13px;    --lh-sm: 18px;
+  --fs-xs: 11px;    --lh-xs: 15px;   /* 只给状态角标、图表轴标签 */
+
+  /* —— 间距（4px 基准） —— */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+
+  /* —— 结构 —— */
+  --radius: 0;                                  /* 全项目圆角为 0 */
+  --border-w: 2px;
+  --shadow: 2px 2px 0 var(--ink);               /* 硬阴影，无模糊 */
+  --press-x: 2px;
+  --press-y: 2px;
+  --dur-press: 60ms;
+  --ease-press: steps(2);
+
+  /* —— 布局尺寸 —— */
+  --h-topbar: 48px;
+  --h-tip: 36px;
+  --h-nav: 56px;
+  --h-tap: 44px;        /* 点击区下限 */
+  --cell-min: 64px;     /* 课表格子最小高度 */
+  --list-row: 48px;     /* 抽屉 / 选择器列表项 */
+
+  /* —— 字体 —— */
+  --font: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}

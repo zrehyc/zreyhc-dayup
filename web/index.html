@@ -4,16 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>dayup</title>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-  <p>dayup · P1 壳占位页（P2 接管后重写）</p>
-  <p>启动次数：<strong id="boot-count">…</strong>（localStorage 持久化自测）</p>
-  <script>
-    // P1 临时自测：验证 WebView localStorage 关掉再开还在，P2 重写本页时删除
-    const KEY = 'dayup.p1.bootCount';
-    const n = Number(localStorage.getItem(KEY) || '0') + 1;
-    localStorage.setItem(KEY, String(n));
-    document.getElementById('boot-count').textContent = n;
-  </script>
+  <div id="app"></div>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

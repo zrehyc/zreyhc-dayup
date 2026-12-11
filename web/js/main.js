@@ -1,0 +1,20 @@
+// 启动入口：初始化数据 → 注册首页视图 → 挂载路由。
+// P6 的首启动「导入课表」引导只留钩子位置，本包不实现。
+
+import { store } from './core/store.js';
+import { router } from './core/router.js';
+import { renderHome } from './views/home.js';
+
+store.init();
+
+router.register('home', renderHome, { nav: '首页' });
+router.mount('#app');
+
+// —— P6 钩子：首启动导入引导（P6 用 window.dayupOnboarding 覆盖这个空位，P2 不做） ——
+if (typeof window.dayupOnboarding === 'function') {
+  try {
+    window.dayupOnboarding({ db: store.get() });
+  } catch (e) {
+    // 引导失败不能拖垮启动
+  }
+}

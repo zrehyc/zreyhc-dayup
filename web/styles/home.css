@@ -1,0 +1,178 @@
+/* 首页 · 大课表样式：7 格竖排、五色状态、左列小节号 + 时间、当前节琥珀外框。
+   颜色全部来自 tokens.css 的变量，本文件不出现十六进制或 rgba。 */
+
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cells {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* —— 一格：整格可点，左 4px 状态色条 + 状态浅底 —— */
+.cell {
+  flex: 1 1 auto;
+  min-height: var(--cell-min);
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: left;
+  appearance: none;
+}
+
+.cell::before {
+  content: '';
+  flex: 0 0 4px;
+  background: var(--line);
+}
+
+.cell:active {
+  transform: translate(var(--press-x), var(--press-y));
+}
+
+/* —— 左列：小节号 + 起始时间 —— */
+.cell-time {
+  flex: 0 0 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-1) var(--sp-2);
+  border-right: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.cell-sections {
+  font-weight: bold;
+}
+
+.cell-start {
+  color: var(--ink-2);
+}
+
+/* —— 右侧文字区 —— */
+.cell-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-1) var(--sp-3);
+}
+
+.cell-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.cell-title {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-room {
+  margin-left: auto;
+  flex: 0 0 auto;
+  max-width: 45%;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-line.line2 {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+.cell-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 状态角标：只有「待确认」用，11px */
+.badge {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 0 var(--sp-1);
+  border: 1px solid currentColor;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+
+/* —— 五种状态色：文字加深、同色浅底、左条用加深色 —— */
+.cell.state-fixed {
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+}
+.cell.state-fixed::before {
+  background: var(--blue-ink);
+}
+
+.cell.state-pending {
+  background: var(--red-bg);
+  color: var(--red-ink);
+}
+.cell.state-pending::before {
+  background: var(--red-ink);
+}
+
+.cell.state-done {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+.cell.state-done::before {
+  background: var(--green-ink);
+}
+
+.cell.state-skipped,
+.cell.state-overdue {
+  background: var(--gray-bg);
+  color: var(--gray-ink);
+}
+.cell.state-skipped::before,
+.cell.state-overdue::before {
+  background: var(--gray-ink);
+}
+
+.cell.state-empty {
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+/* —— 当前节：2px 琥珀外框，内缩，不抢左侧色条位置 —— */
+.cell.is-current {
+  outline: var(--border-w) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-w));
+  z-index: 1;
+}
+
+/* —— 抽屉内容里的两列表格（复用 main.css 的 .detail-row） —— */
+.detail {
+  display: flex;
+  flex-direction: column;
+}
