@@ -86,6 +86,7 @@ P2 边界已放宽：可改 `android/app/src/main/AndroidManifest.xml`（锁竖�
 | `PROJECT_CONVENTIONS.md` | 工程约定：目录、文件所有权、工作包、并行纪律 |
 | `FEATURE_SPEC.md` | **功能细则**：每个部分做成什么样、交互、导入规则、32 条裁决 |
 | `P2_HANDOFF.md` | P2 的对接文档（边界、交付清单、自测数据） |
+| `P2_PROGRESS.md` | **P2 进行中的进度档案**；换 P2 会话时读它，不必重读全部文档 |
 | `ADVISOR_HANDOFF.md` | 顾问会话的交接说明（对话风格、裁决记录） |
 
 ## 7. 会重复踩的坑
@@ -125,6 +126,7 @@ P2 边界已放宽：可改 `android/app/src/main/AndroidManifest.xml`（锁竖�
 工作区：E:\dsh\dayup
 按顺序读：HANDOFF.md → PROJECT_BRIEF.md → V1_SPEC.md → DESIGN.md → PROJECT_CONVENTIONS.md → FEATURE_SPEC.md → P1_HANDOFF.md → P2_HANDOFF.md
 读完先别动手：先回三条（三句话复述 / 你理解的 P2 边界 / 执行步骤），等主会话确认。
+动手前还有一条铁律：**第一步必须先按 P2_HANDOFF §6.1 在真机验「启动次数 1→2」，结果先报给我，通过之前不许改 web/index.html**（那个计数器删了就再也验不了 localStorage 持久化）。
 ```
 
 ## 9. 转移之后可以让我做的事

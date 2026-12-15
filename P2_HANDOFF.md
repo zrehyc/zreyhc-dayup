@@ -11,6 +11,8 @@
 
 `PROJECT_BRIEF.md` → `V1_SPEC.md` → `DESIGN.md` → `PROJECT_CONVENTIONS.md` → `FEATURE_SPEC.md` → `P1_HANDOFF.md` → 本文件。
 
+**如果是换会话接手（上一个 P2 会话已经写了一部分）**：先读 `P2_PROGRESS.md`，它压缩了已完成文件的实际接口、剩余清单和坑，不用把上面 7 份重读一遍。
+
 **读完先别动手**，先回三条：三句话复述 / 你理解的 P2 边界 / 你的执行步骤，等主会话确认。
 
 ---
