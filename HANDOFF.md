@@ -1,7 +1,7 @@
 # dayup · 迁移档案（新对话先读我）
 
 > 用途：换会话时把上下文压缩成这一页。**新对话第一条消息就该读它**，再按第 6 节的顺序读其它文档。
-> 最后更新：2026-12-10 ｜ 工作区：`E:\dsh\dayup` ｜ 仓库：`https://github.com/zrehyc/zreyhc-dayup.git`
+> 最后更新：2026-12-17 ｜ 工作区：`E:\dsh\dayup` ｜ 仓库：`https://github.com/zrehyc/zreyhc-dayup.git`
 > 本文件只放"现在是什么状态、下一步做什么"，不重复细节；细节全在 §6 列的那几份文档里。
 
 ---
@@ -56,23 +56,20 @@
 
 | 包 | 内容 | 状态 |
 |---|---|---|
-| P1 | Capacitor 壳 + 环境，`app-debug.apk` 已产出、已推 GitHub（`p1-done`） | ✅ 构建通过，**真机四项验收待做** |
-| P2 | 设计体系 + 地基 + 首页（+ 锁竖屏 + 返回键） | ⬜ 未开始 |
-| P3 | 日程安排 | ⬜ |
-| P4 | 确认 + 记录 | ⬜ |
-| P5 | 任务 + 设置 + release APK | ⬜ |
-| P6 | ICS 导入 + 学期 | ⬜ |
+| P1 | Capacitor 壳 + 环境（`p1-done`） | ✅ 已交付并真机验收 |
+| P2 | 设计体系 + 地基 + 首页（+ 锁竖屏 + 返回键，`p2-done`） | ✅ 已交付并真机验收 |
+| P3 | 日程安排（标签池 + 发卡填明天） | ✅ 代码提交 `9de0883`、标签 `p3-done` 已推送；浏览器验收项 2 通过；新 debug APK 已重建；**真机持久化复验待做** |
+| P4 | 确认 + 记录 | ⬜ **下一步**，先读 `P4_HANDOFF.md` 与 `P4_PROMPT.md` |
+| P5 | 任务 + 设置 + release APK | ⬜ 未开始 |
+| P6 | ICS 导入 + 学期 | ⬜ 未开始 |
 
-顺序：**P2 单独做**（它是主干），P2 交付接口清单后，P3/P4/P5/P6 才能并行。
-P2 边界已放宽：可改 `android/app/src/main/AndroidManifest.xml`（锁竖屏）和 `package.json`（加 `@capacitor/app` 拦返回键）；其余 `android/` 不碰。
+顺序：P1 → P2 已完成；P3 已交付代码与新调试包；下一步先做 P3 真机持久化复验，再开 P4。P4 开工前需先处理 `P4_HANDOFF.md` §5 的共享接口缺口与口径确认。
 
 ## 5. 现在要做什么（按顺序）
 
-1. **P1 真机验收（5 分钟）**：装 `android/app/build/outputs/apk/debug/app-debug.apk` → 打开看「启动次数：1」→ 强行停止 → 再开看「2」。不变 = WebView 的 localStorage 不持久，要回头处理。
-   **顺序不能反**：P2 重写 `index.html` 时会删掉 `dayup.p1.bootCount`，那之后就再也验不了这个了。
-2. **提交文档**：`git add . && git commit -m "docs: 7 大节作息 + 功能细则" && git push`（在自己开的 PowerShell 里跑，沙箱里推不了）。
-3. **开 P2 会话**，只开这一个，不并行。提示词见 §8。
-4. **P2 交付后**：并行开 P3 / P4 / P5 / P6。
+1. **P3 真机持久化复验**：安装已重建的 `android/app/build/outputs/apk/debug/app-debug.apk` → 在日程页加标签 → 排明天 → 强行停止 App → 再打开，数据仍在；首页切到明天应看到对应红格。这是 P2 验收项 8 的正式复验。浏览器和 APK 的 localStorage 是两套，不互通。
+2. **开 P4 会话**：把 `P4_PROMPT.md` 贴给新会话。先让 P4 对照实际 `home.js` 回报 `P4_HANDOFF.md` §5 的接口缺口与口径问题，由主会话裁决后再动手。
+3. **P4 交付后**按 `PROJECT_CONVENTIONS.md` §8.7 验收、提交并打 `p4-done`；之后再做 P5 / P6。
 
 ## 6. 文档地图（按这个顺序读）
 
@@ -86,7 +83,10 @@ P2 边界已放宽：可改 `android/app/src/main/AndroidManifest.xml`（锁竖�
 | `PROJECT_CONVENTIONS.md` | 工程约定：目录、文件所有权、工作包、并行纪律 |
 | `FEATURE_SPEC.md` | **功能细则**：每个部分做成什么样、交互、导入规则、32 条裁决 |
 | `P2_HANDOFF.md` | P2 的对接文档（边界、交付清单、自测数据） |
-| `P2_PROGRESS.md` | **P2 进行中的进度档案**；换 P2 会话时读它，不必重读全部文档 |
+| `P2_PROGRESS.md` | P2 历史进度档案（已完成，仅在查 P2 背景时看） |
+| `P3_HANDOFF.md` | P3 交接与交付记录（§10 为已确认口径、验收与产物） |
+| `P4_HANDOFF.md` | **P4 的交接说明**：需求速查、实际接口、已知阻塞与待确认问题 |
+| `P4_PROMPT.md` | **下一次 P4 执行会话的提示词**，可直接贴给新会话 |
 | `ADVISOR_HANDOFF.md` | 顾问会话的交接说明（对话风格、裁决记录） |
 
 ## 7. 会重复踩的坑
@@ -119,19 +119,18 @@ P2 边界已放宽：可改 `android/app/src/main/AndroidManifest.xml`（锁竖�
 回答风格：中文、先结论后理由、给 2–3 个选项 + 推荐 + 代价、表格对比、按"大一非科班"的水平讲、主动指出会炸的设计。
 ```
 
-**如果新会话是 P2 执行会话**，改成贴：
+**如果新会话是 P4 执行会话**，直接贴 `P4_PROMPT.md` 的全文；或改成贴：
 
 ```
-你是 dayup 项目 P2「设计体系 + 地基 + 首页课表」的执行会话，只做 P2，不碰其它工作包。
+你是 dayup 项目 P4「确认 + 记录」的执行会话，只做 P4，不碰其它工作包。
 工作区：E:\dsh\dayup
-按顺序读：HANDOFF.md → PROJECT_BRIEF.md → V1_SPEC.md → DESIGN.md → PROJECT_CONVENTIONS.md → FEATURE_SPEC.md → P1_HANDOFF.md → P2_HANDOFF.md
-读完先别动手：先回三条（三句话复述 / 你理解的 P2 边界 / 执行步骤），等主会话确认。
-动手前还有一条铁律：**第一步必须先按 P2_HANDOFF §6.1 在真机验「启动次数 1→2」，结果先报给我，通过之前不许改 web/index.html**（那个计数器删了就再也验不了 localStorage 持久化）。
+按顺序读：P4_HANDOFF.md → FEATURE_SPEC.md → V1_SPEC.md → DESIGN.md → PROJECT_CONVENTIONS.md → PROJECT_BRIEF.md
+读完先别动手：先回四条（三句话复述 / 你理解的边界 / 执行步骤 / P4_HANDOFF.md §5 的待确认问题及建议），尤其先核对 home.setCellFooter 与首页刷新接口，等主会话确认后再写代码。
 ```
 
 ## 9. 转移之后可以让我做的事
 
-- 评审 P2 交回来的代码/接口清单；
-- 把 P3–P6 的 `P?_HANDOFF.md` 按 `FEATURE_SPEC.md` 拆出来；
-- 定 P3/P4/P5/P6 谁先谁后、怎么并行不撞文件；
+- 评审 P4 交回来的代码 / 接口清单；
+- 把 P5–P6 的 `P?_HANDOFF.md` 按 `FEATURE_SPEC.md` 拆出来；
+- 定 P5/P6 谁先谁后、怎么并行不撞文件；
 - 真机验收失败时的排查思路。
