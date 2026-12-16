@@ -1,0 +1,185 @@
+/* 日程安排页样式：卡片、进度、标签池；颜色 / 字号 / 间距 / 边框 / 阴影全部取自 tokens.css。 */
+
+.schedule {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-3) var(--sp-5);
+}
+
+.schedule-card-area {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--bg);
+  border: var(--border-w) solid var(--line-strong);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.schedule-card-head {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.schedule-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.schedule-label {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+.schedule-tag-btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.schedule-note {
+  min-width: 0;
+}
+
+.schedule-actions {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.schedule-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--sp-1);
+  white-space: nowrap;
+}
+
+.schedule-actions .btn:disabled,
+.schedule-actions .btn:disabled:active {
+  background: var(--gray-bg);
+  color: var(--gray-ink);
+  border-color: var(--line);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.schedule-progress {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.tag-pool {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.tag-pool-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.tag-pool-title::before,
+.tag-pool-title::after {
+  content: '';
+  flex: 1;
+  height: var(--border-w);
+  background: var(--line);
+}
+
+.tag-pool-empty {
+  padding: var(--sp-2) 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+.tag-pool-list {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tag-pool-row {
+  min-width: 0;
+  min-height: var(--list-row);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+}
+
+.tag-pool-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.tag-pool-rename {
+  flex: 0 0 auto;
+}
+
+.tag-pool-add {
+  width: 100%;
+}
+
+.tag-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.tag-form-input {
+  min-width: 0;
+}
+
+/* 本页打开的 ui.picker：长标签名在本行内换行，不横向撑开抽屉。 */
+.schedule-picker .picker-item {
+  height: auto;
+  min-height: var(--list-row);
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
