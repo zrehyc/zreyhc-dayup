@@ -1,0 +1,194 @@
+/* 任务页样式：排序行、琥珀置顶竖条、勾选框、逾期红字、已完成灰底删除线、表单。
+   颜色 / 字号 / 间距 / 圆角 / 边框 / 阴影全部取自 tokens.css；直角、硬边、无动画。 */
+
+.task {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-new {
+  padding: 0 var(--sp-3);
+  white-space: nowrap;
+}
+
+.task-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* —— 一行：左侧 4px 琥珀竖条只给置顶组；默认保留同宽缩进，置顶与否文字对齐 —— */
+.task-item {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  padding-left: var(--sp-1);
+  border-left: 0 solid var(--accent);
+  border-bottom: var(--border-w) solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.task-item.is-pinned {
+  padding-left: 0;
+  border-left: var(--sp-1) solid var(--accent);
+}
+
+.task-item.is-done {
+  background: var(--gray-bg);
+  color: var(--gray-ink);
+}
+
+/* —— 左侧勾选框：原生 checkbox 铺满 44×44 点击区，视觉框用令牌绘制 —— */
+.task-check {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--h-tap);
+  height: var(--h-tap);
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.task-checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.task-checkbox:focus-visible + .task-box {
+  outline: var(--border-w) solid var(--accent);
+  outline-offset: var(--border-w);
+}
+
+.task-box {
+  width: var(--sp-5);
+  height: var(--sp-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.task-box::after {
+  content: '';
+  display: block;
+  width: var(--sp-2);
+  height: var(--sp-3);
+  border-right: var(--border-w) solid var(--bg);
+  border-bottom: var(--border-w) solid var(--bg);
+  transform: translateY(calc(var(--sp-1) * -1)) rotate(45deg);
+  opacity: 0;
+}
+
+.task-checkbox:checked + .task-box {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.task-checkbox:checked + .task-box::after {
+  opacity: 1;
+}
+
+/* —— 行其余位置：整块可点，打开编辑抽屉 —— */
+.task-open {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--h-tap) + var(--sp-2));
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-1);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-open:active {
+  background: var(--bg-sunken);
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.task-due {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+.task-due.is-overdue {
+  color: var(--red-ink);
+}
+
+.task-item.is-done .task-title {
+  text-decoration: line-through;
+}
+
+.task-item.is-done .task-due {
+  color: var(--gray-ink);
+}
+
+/* —— 新建 / 编辑抽屉正文 —— */
+.task-form {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.task-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.task-field-label {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+.task-input {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-user-select: text;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}

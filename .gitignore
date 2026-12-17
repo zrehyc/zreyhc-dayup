@@ -17,3 +17,8 @@ Thumbs.db
 .cache/
 
 server/
+
+# release 签名材料：绝不提交
+*.jks
+*.keystore
+keystore.properties

@@ -7,6 +7,34 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Release 签名：只从仓库外环境变量读取；缺任一时任何 release 任务在开始前报错，绝不出未签名包；debug 不受影响。
+def dayupSigning = [
+    keystore: System.getenv('DAYUP_KEYSTORE_FILE')?.trim(),
+    storePassword: System.getenv('DAYUP_KEYSTORE_PASSWORD'),
+    alias: System.getenv('DAYUP_KEY_ALIAS')?.trim(),
+    keyPassword: System.getenv('DAYUP_KEY_PASSWORD'),
+]
+def dayupSigningMissing = []
+if (!dayupSigning.keystore) dayupSigningMissing << 'DAYUP_KEYSTORE_FILE'
+if (!dayupSigning.storePassword) dayupSigningMissing << 'DAYUP_KEYSTORE_PASSWORD'
+if (!dayupSigning.alias) dayupSigningMissing << 'DAYUP_KEY_ALIAS'
+if (!dayupSigning.keyPassword) dayupSigningMissing << 'DAYUP_KEY_PASSWORD'
+def dayupSigningReady = dayupSigningMissing.isEmpty()
+
+gradle.taskGraph.whenReady { graph ->
+    def needsReleaseSigning = graph.allTasks.any { task ->
+        task.name.toLowerCase().contains('release')
+    }
+    if (needsReleaseSigning) {
+        if (!dayupSigningReady) {
+            throw new GradleException("Release signing is not configured; missing environment variables: ${dayupSigningMissing.join(', ')}")
+        }
+        if (!project.file(dayupSigning.keystore).isFile()) {
+            throw new GradleException('DAYUP_KEYSTORE_FILE does not point to an existing file')
+        }
+    }
+}
+
 android {
     namespace = "com.dayup.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -22,8 +50,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (dayupSigningReady) {
+            release {
+                storeFile file(dayupSigning.keystore)
+                storePassword dayupSigning.storePassword
+                keyAlias dayupSigning.alias
+                keyPassword dayupSigning.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (dayupSigningReady) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

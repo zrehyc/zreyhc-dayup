@@ -59,26 +59,31 @@
 | P1 | Capacitor 壳 + 环境（`p1-done`） | ✅ 已交付并真机验收 |
 | P2 | 设计体系 + 地基 + 首页（+ 锁竖屏 + 返回键，`p2-done`） | ✅ 已交付并真机验收 |
 | P3 | 日程安排（标签池 + 发卡填明天） | ✅ **通过**：代码提交 `9de0883`、标签 `p3-done` 已推送；浏览器验收项 2 通过；**真机持久化复验 2026-12-17 用户确认通过** |
-| P4 | 确认 + 记录 | 🟡 **代码已交付、浏览器验收通过；待真实验收**（未 commit、未打 `p4-done`）：22:00 后点今天 p6（+95 分钟）、22:30 后点 p7（+25 分钟）、次日跨天锁定（验收项 3、4）。代码含确认抽屉（改标签 / 备注 / 清掉这节）+ 记录页柱状图；`home.refresh()` 已实现 |
-| P5 | 任务 + 设置 + release APK | ⬜ 未开始，先读 `P5_HANDOFF.md` 与 `P5_PROMPT.md` |
-| P6 | ICS 导入 + 学期 | ⬜ 未开始 |
+| P4 | 确认 + 记录 | 🟡 **代码已交付（`5079e4a` 已提交并推送）、浏览器验收通过；待真实验收**（未打 `p4-done`）：22:00 后点今天 p6（+95 分钟）、22:30 后点 p7（+25 分钟）、次日跨天锁定（验收项 3、4）。代码含确认抽屉（改标签 / 备注 / 清掉这节）+ 记录页柱状图；`home.refresh()` 已实现 |
+| P5 | 任务 + 设置 + release APK | 🟡 **代码已完成、顾问浏览器验收通过（63/63）；未 commit、未打 `p5-done`**：release APK 未生成（keystore 与 `DAYUP_*` 环境变量未配置）；真机验收项 6、7 待做 |
+| P6 | ICS 导入 + 学期 | ⬜ 未开始；`P6_HANDOFF.md` / `P6_PROMPT.md` 还没写 |
 
-顺序：P1、P2、P3 已通过；P4 代码已在工作区、浏览器验收通过，只差真实验收。**先 checkpoint commit（见 §5 第 1 条）→ 做 P4 真实验收 → 通过后打 `p4-done` → 再开 P5。**
+顺序：P1、P2、P3 已通过；P4 差真实验收；P5 代码已过浏览器验收，差 release APK 与真机验收。**先做 P5 的 checkpoint commit（见 §5 第 1 条）→ P5 release + 真机验收 → P4 真实验收（今晚 22:00 后 / 次日）→ 再开 P6。**
 
 ## 5. 现在要做什么（按顺序）
 
-1. **checkpoint commit 当前工作区（不打 tag）**：把 P4 代码（`web/js/views/record.js`、`web/styles/record.css`、`web/js/main.js`、`web/js/views/home.js`）与文档改动一起提交，让 P5 有干净基线。**不要动 `p2-done` / `p3-done`，现在也不要打 `p4-done`。**
+1. **checkpoint commit 当前工作区（不打 tag）**：把 P5 的代码与配置（`web/js/views/task.js`、`web/js/views/settings.js`、`web/styles/task.css`、`web/styles/settings.css`、`web/js/main.js`、`package.json`、`android/app/build.gradle`、`.gitignore`）+ 文档（`FEATURE_SPEC.md`、`HANDOFF.md`、`PROJECT_BRIEF.md`、`ADVISOR_HANDOFF.md`）一起提交，给下一包干净基线。**不要动 `p2-done` / `p3-done`，现在也不要打 `p4-done` / `p5-done`。**
    ```powershell
    git status --short      # 先核对只列出预期文件，再 add
    git add -A
-   git commit -m "checkpoint: P4 确认+记录（浏览器通过，待真实验收）；P3 真机复验通过"
+   git commit -m "checkpoint: P5 任务+设置（代码完成、浏览器验收 63/63；待 release APK 与真机验收）"
+   git push origin main    # 必须在用户自己的 PowerShell 里跑（沙箱里会 SEC_E_NO_CREDENTIALS）
    ```
 2. **P4 真实验收（只能等真实时间；不做假时间注入）**：
    - 22:00 后点今天 p6 → `[完成]` → 抽屉关、格子变绿、记录页 +95 分钟；22:30 后点今天 p7 → `[完成]` → +25 分钟；
    - 次日打开：该格灰、不可再操作（跨天锁定，验收项 4）；当天内 done / skipped 可互改回；
-   - 浏览器 / 真机随时可验：记录页周 / 月 / 年柱状图、无列表、柱子不可点（验收项 5）；
-   - 上真机前需重新 `npm run cap:sync` + `npm run android:debug`（现有 APK 是 P3 时的包，不含 P4）。
-3. **验收通过后**：提交、打 `p4-done`；然后读 `P5_HANDOFF.md` / `P5_PROMPT.md` 开 P5。
+   - 通过后：打 `p4-done`。
+3. **P5 收尾（release APK + 真机验收项 6、7）**：
+   - keystore 尚不存在：由用户本人在仓库外生成并备份 `C:\Users\HP\dayup-signing\dayup-release.jks`（alias `dayup`），设定并记住 `DAYUP_KEYSTORE_FILE` / `DAYUP_KEYSTORE_PASSWORD` / `DAYUP_KEY_ALIAS` / `DAYUP_KEY_PASSWORD` 四个环境变量（用户级 `setx` 后需新进程 / 重启 DSH 才可见；`build.gradle` 只读环境变量）；
+   - 然后 `npm run android:release`；校验签名与 SHA-256。**已实测：缺变量时 13 秒报错退出、不出未签名包**；
+   - 真机验收项 6、7：装新 debug APK `android/app/build/outputs/apk/debug/app-debug.apk`（2026-12-17 21:14:07 重建，4,599,723 字节，SHA-256 `E06EB2D36B66889BB48F3F154F8D401A61CF76BAB34F4AD052DE1F2EFCAF418F`，已含 P4 + P5 页面）；
+   - 全部通过后：提交、打 `p5-done`。
+4. **P6 尚未开始**：先由顾问按 `ADVISOR_HANDOFF.md` §6.5 拆 `P6_HANDOFF.md` / `P6_PROMPT.md`。
 
 ## 6. 文档地图（按这个顺序读）
 

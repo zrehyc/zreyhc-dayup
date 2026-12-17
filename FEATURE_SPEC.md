@@ -3,7 +3,7 @@
 > 用途：把「每个部分各自做成什么样」写成可验收的行为细则，P2–P6 执行会话直接对照实现、逐条自检。
 > 定位：本文件**不新增需求**，只把已定需求落细；`V1_SPEC.md` 仍是需求来源。
 > 优先级：本文件第 10、11 节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。
-> 最后更新：2026-12-17（新增 10.51：`home.refresh()` 公开刷新接口） ｜ 工作区：`E:\dsh\dayup`
+> 最后更新：2026-12-17（新增 10.51 `home.refresh()`；10.52 P5 开工前裁决） ｜ 工作区：`E:\dsh\dayup`
 
 ---
 
@@ -344,7 +344,7 @@ timetable[i].except: ['2026-12-28'] // 停课/排除日期；默认 []
 ## 8. 设置页（P5）
 
 - **作息表**：列出每节 `08:00–09:35` + `[编辑]`；每行两个原生时间输入 + 底部「保存」。V1 **只允许改开始 / 结束钟点，不允许增删节次**（固定 **7 节**，id 稳定 `p1–p7`）。校验：`HH:mm`、`end > start`、相邻节不重叠。改完立即生效；历史 `minutes` 不变（验收 7）。
-- **周课表**：列表**只显示今天生效的课**；每行「周三 · 第 2 节 · 高等数学 · 管理楼3210 · 至 1/3」。
+- **周课表**：列表**只显示今天生效的课**；每行「周三 · 3-4 节 · 高等数学 · 管理楼3210 · 至 1/3」——**节次文案用与首页一致的小节号**（`1-2` `3-4` … `13`，见 10.52d），数据仍存 `periodId`。
   - 点行可改**课名 / 地点**；**生效日期范围与停课日只读**（想改就改文件重导）。
   - 可删除当前生效的课。
   - `[ + 加一门 ]`：表单抽屉（星期 7 个文字按钮、节次 7 个文字按钮、课程名、地点）；手录课 `from/to = null`（全程生效）、`except = []`。
@@ -501,6 +501,20 @@ timetable[i].except: ['2026-12-28'] // 停课/排除日期；默认 []
 | 10.51a | P4 的调用顺序 | `store.update()` 返回 `true` → 先 `close()` 关抽屉 → 再 `home.refresh()`；`update` 返回 `false` → 不关抽屉、不刷新（`store` 已 toast「保存失败」）。 |
 | 10.51b | P4 不许做的事 | 不许调 `home.render(...)`（那是给 router 的挂载入口，会再挂一个首页 + 多一个定时器）；不许在 `record.js` 里操作首页 DOM；不许路由 hack；不许给 `home.js` 加 store 监听。 |
 | 10.51c | 谁来改 | `home.js` 归 P2。若 P2 会话已收尾，**授权 P4 做纯追加改动**：只允许加 `live` 句柄、在 `renderHome` 里赋值 / cleanup 里置空、导出 `refresh` 并挂到 `home` 对象——**不改 `fillCell / render / refreshCell / tick` 任何一行逻辑**。改完复验验收 1（浏览器五色脚本）与确认流。 |
+
+### 10.52（2026-12-17 P5 开工前裁决）
+
+| # | 议题 | 结论 |
+|---|---|---|
+| 10.52a | `main.js` | 授权 P5 只新增 `renderTask` / `renderSettings` 两处 import 和 `router.register('task', …)` / `router.register('settings', …)` 两处注册（在 `router.mount('#app')` 之前），不碰其它行。 |
+| 10.52b | 清空数据后 | `store.update` 成功 → 丢弃内存态 → toast「已清空」→ `router.navigate('home')`，由 router 按最新数据重渲染首页。不调 `home.render`；不留在设置页。 |
+| 10.52c | 导入课表入口 | 常驻行「导入课表（.ics）」+ 按钮「导入」；点击时若有 `window.dayupImport` 函数就调用（不接返回值），否则 toast「导入课表还没接上」。P5 不解析 ICS、不建文件输入。**钩子约定**：`window.dayupImport` 由 P6 挂载，负责整个导入流程（选文件 → 解析 → 确认 → 写库 → toast）。 |
+| 10.52d | 周课表节次文案 | 数据仍是 `periodId`（p1–p7 = 大节 1–7），但**显示文案与首页左列一致，用 `util.sectionLabel(index)` 的小节号**：按钮「1-2 节」「3-4 节」「5-6 节」「7-8 节」「9-10 节」「11-12 节」「13 节」；列表行「周三 · 3-4 节 · 高等数学 · 管理楼3210 · 至 1/3」。**不在设置页显示「第 1 节…第 7 节」**（同一格首页叫「1-2」、设置叫「第 1 节」会让人以为是两节课）。 |
+| 10.52e | 周课表其它 | 行尾 `to` 有值「· 至 M/D」、`null` 省略；抽屉只读区 `null` 显示「不限」、停课日空显示「无」。删除：`[删除这门课]` → `ui.confirm`（title「删除这门课」/ message「删掉后这门课就从周课表里没了，确定？」/ 删除 / 取消）→ 只删该条 timetable、不动 plans。手录冲突：整个 timetable 任意同 weekday + periodId 条目（不论是否生效）→ toast「这节已经有课了」、不写入、保留抽屉。今天同格多条生效时，设置页**列出所有** `isFixedActive` 命中的条目（首页仍只显示 `activeFixed` 胜出的那条，见 10.45）。手录表单默认「今天星期 + p1」；星期 7 个、节次 7 个文字按钮常显可改；课程名必填（空 → toast「课程名不能为空」），地点可空。 |
+| 10.52f | 任务页 | 截止文案：今天「今天截止」；同年「MM.DD 截止」；跨年「YYYY.MM.DD 截止」；仅未完成且逾期标红。并列保持 store 原顺序（不改持久化顺序）。名称原生 `text`，trim 后空 → toast「任务名不能为空」；开始时间原生 `datetime-local`、step 60、可空（存 `null`）；截止日期原生 `date`、必填（空 → toast「选一下截止日期」）。顶栏「+ 新任务」；新建抽屉标题「新任务」+ `[保存]`；编辑抽屉标题「编辑任务」，`[保存]` primary 在上、`[删除任务]` 在最底部。保存成功关抽屉并重渲染、不额外 toast；失败保留抽屉与输入。空状态 title「还没有任务，加一个『交算法作业』」、主按钮「加一个」。删除确认：title「删除任务」/ message「删掉后就找不回来了，确定？」/ 删除 / 取消；取消不删且保留抽屉。 |
+| 10.52g | 任务 / 设置实时性 | **要做**：任务页与设置页都加 `visibilitychange` + 每 60 秒轻量检查，切走时清理。**只有显示结果真的会变时才重绘**（任务页：日期变了 / 到点任务集合或排序变了；设置页：日期变了导致「今日生效的课」变了）；不重建 / 不叠加定时器；抽屉开着时不关抽屉、不重建抽屉。 |
+| 10.52h | 作息表校验 | 严格两位 `HH:mm`（00:00–23:59）；`start < end`；相邻允许相接（`prev.end <= cur.start`、`cur.end <= next.start`）；只改 start/end，不改 id / 节数，不碰 `plans.minutes`。错误在抽屉内红字提示并保留输入：「时间格式要 HH:mm」「结束要晚于开始」「和相邻节重叠了」；成功关抽屉并重渲染，不额外 toast。 |
+| 10.52i | release APK | 选 **B**：主会话 / 用户本人在仓库外生成并备份 keystore、保管密码；**书面授权 P5** 修改 `android/app/build.gradle`（只读环境变量，不写死任何密码，缺变量必须报错退出、不许静默产出未签名包）、`package.json`（加 `android:release`）、`.gitignore`（忽略 `*.jks` / `*.keystore` / `keystore.properties`），由 P5 构建并汇报 APK 路径 / 大小 / SHA-256 / 签名校验。keystore 路径 `C:\Users\HP\dayup-signing\dayup-release.jks`；alias `dayup`；环境变量 `DAYUP_KEYSTORE_FILE`、`DAYUP_KEYSTORE_PASSWORD`、`DAYUP_KEY_ALIAS`、`DAYUP_KEY_PASSWORD`。**注意**：`android:debug` 脚本覆盖了 `GRADLE_USER_HOME=E:\dsh\dayup\.cache\gradle`，release 脚本若沿用同一写法，Gradle **不会**自动读 `C:\Users\HP\.gradle\gradle.properties`——所以只用环境变量注入（或 build.gradle 显式读该文件）。首次保持 `versionCode 1` / `versionName "1.0"`，以后递增。真机安装与验收项 6、7 由主会话复验。 |
 
 ---
 
