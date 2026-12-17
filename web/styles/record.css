@@ -1,0 +1,150 @@
+/* 记录页与首页确认抽屉样式：颜色 / 字号 / 间距 / 边框 / 阴影全部取自 tokens.css；直角、硬边、无动画。 */
+
+/* —— 记录页骨架 —— */
+.record {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-3) var(--sp-5);
+}
+
+/* —— 本周 / 本月 / 今年：三按钮，选中态反色块 —— */
+.record-ranges {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.record-range {
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--sp-2);
+  white-space: nowrap;
+}
+
+.record-range[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* —— 图表面板：唯一内容；多柱时只让内部横向滚动，页面本身不横向溢出 —— */
+.record-panel {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: var(--border-w) solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.record-panel.is-empty {
+  flex: 1;
+}
+
+.record-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* SVG 只设 width/height 属性（用户单位 1 = 1px，不设 viewBox 以免拉伸）；柱少时至少铺满面板 */
+.record-chart {
+  display: block;
+  min-width: 100%;
+}
+
+.record-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.record-bar {
+  fill: var(--ink);
+}
+
+.record-value {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 轴标签是 11px 的唯一例外（FEATURE_SPEC 10.1 / 10.48） */
+.record-axis {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+}
+
+.record-panel .empty {
+  flex: 1;
+  min-width: 0;
+}
+
+/* —— 首页确认抽屉正文（由 record.js 注入 ui.drawer 的 body） —— */
+.confirm {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.confirm-rows {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.confirm-row {
+  align-items: center;
+}
+
+.confirm-tag {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.confirm-note {
+  flex: 1;
+  min-width: 0;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.confirm-hint {
+  padding-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+
+/* 本页打开的 ui.picker：长标签名在列表项内换行，不横向撑开抽屉。 */
+.record-picker .picker-item {
+  height: auto;
+  min-height: var(--list-row);
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}

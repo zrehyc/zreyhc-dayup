@@ -3,7 +3,7 @@
 > 用途：把「每个部分各自做成什么样」写成可验收的行为细则，P2–P6 执行会话直接对照实现、逐条自检。
 > 定位：本文件**不新增需求**，只把已定需求落细；`V1_SPEC.md` 仍是需求来源。
 > 优先级：本文件第 10、11 节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。
-> 最后更新：2026-12-10 ｜ 工作区：`E:\dsh\dayup`
+> 最后更新：2026-12-17（新增 10.51：`home.refresh()` 公开刷新接口） ｜ 工作区：`E:\dsh\dayup`
 
 ---
 
@@ -242,6 +242,8 @@ timetable[i].except: ['2026-12-28'] // 停课/排除日期；默认 []
 - P4 起抽屉按状态给按钮（见 5.2 的表）。
 
 **给 P4 的扩展点（2026-12-10 裁决，目的是让 P4 不必改 `home.js`）**：P2 在 `home.js` 暴露 `home.setCellFooter(fn)`，`fn(cellInfo, close)` 返回按钮数组 `[{text, primary, onClick}]` 或 `null`；未注册时抽屉底部只有一个「关闭」。P4 在自己文件里注册即可。
+
+**公开刷新接口 `home.refresh()`（2026-12-17 裁决 10.51）**：无参数 → 布尔值。首页已挂载时按当前 `viewDate` 重读 `store.get()` 并整页重绘；不改 `viewDate`、不重建定时器；未挂载时返回 `false` 什么也不做。抽屉（`ui.drawer`）挂在 `document.body` 上，重绘不会动到它，但 P4 仍应先 `close()` 再刷新。`home.render` 是给 router 的挂载入口，P4 不许调用。实现形态见 10.51c。
 
 `cellInfo` 结构（2026-12-11 补定义，P4 依赖它，不要改字段名）：
 
@@ -490,6 +492,15 @@ timetable[i].except: ['2026-12-28'] // 停课/排除日期；默认 []
 | 10.48 | 柱状图数值 | 柱顶纯分钟数；轴标签最多 4 字、超出加「…」 |
 | 10.49 | ICS 无 `UNTIL` | `to = null`（不限） |
 | 10.50 | 发卡重入 | 重入后第一张 `[上一张]` 置灰，不记忆位置 |
+
+### 10.51（2026-12-17 补充裁决：首页公开刷新接口）
+
+| # | 议题 | 结论 |
+|---|---|---|
+| 10.51 | 确认后首页怎么重新上色 | `home.js` 增加公开的 **`home.refresh()`**（无参数）。首页已挂载时按当前 `viewDate` 重读 `store.get()` 整页重绘（等价于切日走的内部 `render()` 路径），**不改 `viewDate`、不重建 / 不叠加定时器**；未挂载时安全无操作并返回 `false`，已重绘返回 `true`。 |
+| 10.51a | P4 的调用顺序 | `store.update()` 返回 `true` → 先 `close()` 关抽屉 → 再 `home.refresh()`；`update` 返回 `false` → 不关抽屉、不刷新（`store` 已 toast「保存失败」）。 |
+| 10.51b | P4 不许做的事 | 不许调 `home.render(...)`（那是给 router 的挂载入口，会再挂一个首页 + 多一个定时器）；不许在 `record.js` 里操作首页 DOM；不许路由 hack；不许给 `home.js` 加 store 监听。 |
+| 10.51c | 谁来改 | `home.js` 归 P2。若 P2 会话已收尾，**授权 P4 做纯追加改动**：只允许加 `live` 句柄、在 `renderHome` 里赋值 / cleanup 里置空、导出 `refresh` 并挂到 `home` 对象——**不改 `fillCell / render / refreshCell / tick` 任何一行逻辑**。改完复验验收 1（浏览器五色脚本）与确认流。 |
 
 ---
 

@@ -5,11 +5,13 @@ import { store } from './core/store.js';
 import { router } from './core/router.js';
 import { renderHome } from './views/home.js';
 import { renderSchedule } from './views/schedule.js';
+import { renderRecord } from './views/record.js';
 
 store.init();
 
 router.register('home', renderHome, { nav: '首页' });
 router.register('schedule', renderSchedule, { nav: '日程' });
+router.register('record', renderRecord, { nav: '记录' });
 router.mount('#app');
 
 // —— P6 钩子：首启动导入引导（P6 用 window.dayupOnboarding 覆盖这个空位，P2 不做） ——

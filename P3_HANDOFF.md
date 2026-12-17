@@ -3,7 +3,7 @@
 > 工作包：P3 日程安排（标签池 + 发卡填明天）
 > 依据：`V1_SPEC.md` / `DESIGN.md` / `PROJECT_CONVENTIONS.md` / `FEATURE_SPEC.md`
 > 优先级：`FEATURE_SPEC.md` §10.33–10.50、§11 > `FEATURE_SPEC.md` 其他章节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。本文件只补 P2 实际接口、仓库现状与执行口径，不新增需求；发现与更高优先级文档冲突，停下问主会话。
-> 状态：P3 已完成代码、浏览器验收与推送；真机持久化复验待做。交付记录见 §10。
+> 状态：✅ **通过**。P3 已完成代码、浏览器验收与推送；真机持久化复验 2026-12-17 用户确认通过。交付记录见 §10。
 
 ---
 
@@ -383,6 +383,6 @@ location.reload();
 
 ### 10.5 待办与边界
 
-- **待真机复验**：安装本次重新构建的 `app-debug.apk`，验证加标签 → 排明天 → 强行停止 App → 再打开数据仍在，并在首页切到明天确认红格；这是 P2 验收项 8 的正式复验，本记录不将其写成已验。
+- **真机持久化复验：✅ 已通过（2026-12-17 用户确认）**：安装本次重新构建的 `app-debug.apk`，验证加标签 → 排明天 → 强行停止 App → 再打开数据仍在，并在首页切到明天确认红格；这是 P2 验收项 8 的正式复验。
 - 构建时 `npm run cap:sync` 曾打印一条进入 `C:\Users\HP\AppData\Roaming\capacitor` 的 EPERM 日志，但 Web 资源复制与插件更新均已完成；`npm run android:debug` 随后在完整权限下 `BUILD SUCCESSFUL`。
 - P3 会话未改 `android/` 源码、`package.json`、`server/`、`.inspect/` 或其它视图；本次仅为出真机包执行了 `cap sync` 与 Gradle 构建，生成物未提交。
