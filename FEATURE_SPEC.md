@@ -3,7 +3,7 @@
 > 用途：把「每个部分各自做成什么样」写成可验收的行为细则，P2–P6 执行会话直接对照实现、逐条自检。
 > 定位：本文件**不新增需求**，只把已定需求落细；`V1_SPEC.md` 仍是需求来源。
 > 优先级：本文件第 10、11 节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。
-> 最后更新：2026-12-17（新增 10.51 `home.refresh()`；10.52 P5 开工前裁决） ｜ 工作区：`E:\dsh\dayup`
+> 最后更新：2026-12-17（10.51 `home.refresh()`；10.52 P5 裁决；10.53 P6 开工前裁决；P4 / P5 已由用户确认验收通过） ｜ 工作区：`E:\dsh\dayup`
 
 ---
 
@@ -11,17 +11,17 @@
 
 | # | 部分 | 归属包 | 验收项 | 现状 |
 |---|---|---|---|---|
-| 1 | 形态、入口、路由与导航 | P1 + P2 | — | 壳已出 APK；路由/导航未做 |
-| 2 | 设计体系与通用组件 | P2 | — | 未做 |
-| 3 | 数据层与状态机 | P2 | — | 未做 |
-| 4 | 首页 · 大课表 | P2 | 1、8 | 未做 |
-| 5 | 任务页 | P5 | 6 | 未做 |
-| 6 | 日程安排页 | P3 | 2 | 未做 |
-| 7 | 记录页（柱状图） | P4 | 3、4、5 | 未做 |
-| 8 | 设置页 | P5 | 7 | 未做 |
-| 9 | 导入课表（ICS） | P6 | 9 | 未做 |
+| 1 | 形态、入口、路由与导航 | P1 + P2 | — | ✅ 已交付 |
+| 2 | 设计体系与通用组件 | P2 | — | ✅ 已交付 |
+| 3 | 数据层与状态机 | P2 | — | ✅ 已交付 |
+| 4 | 首页 · 大课表 | P2 | 1、8 | ✅ 已交付 |
+| 5 | 任务页 | P5 | 6 | ✅ 已交付，用户确认通过 |
+| 6 | 日程安排页 | P3 | 2 | ✅ 已交付 |
+| 7 | 记录页（柱状图） | P4 | 3、4、5 | ✅ 已交付，用户确认通过 |
+| 8 | 设置页 | P5 | 7 | ✅ 已交付，用户确认通过 |
+| 9 | 导入课表（ICS） | P6 | 9 | ⬜ 未开始；见 `P6_HANDOFF.md` / §10.53 |
 
-**当前事实**：仓库里只有 P1 壳，`web/index.html` 是占位页（含 `dayup.p1.bootCount` 计数器，P2 重写时删掉）。除第 1 部分的一半外，下文全是「目标实现」，不是已完成。
+**当前事实**：P1–P5 已交付并验收通过，五个页面已是真页面。P6 尚未实现：`settings.js` 里的「导入」目前只有 `window.dayupImport` 钩子入口，`main.js` 目前只有 `window.dayupOnboarding` 的调用空位；下文 §9 是 P6 的目标行为。
 
 ---
 
@@ -515,6 +515,23 @@ timetable[i].except: ['2026-12-28'] // 停课/排除日期；默认 []
 | 10.52g | 任务 / 设置实时性 | **要做**：任务页与设置页都加 `visibilitychange` + 每 60 秒轻量检查，切走时清理。**只有显示结果真的会变时才重绘**（任务页：日期变了 / 到点任务集合或排序变了；设置页：日期变了导致「今日生效的课」变了）；不重建 / 不叠加定时器；抽屉开着时不关抽屉、不重建抽屉。 |
 | 10.52h | 作息表校验 | 严格两位 `HH:mm`（00:00–23:59）；`start < end`；相邻允许相接（`prev.end <= cur.start`、`cur.end <= next.start`）；只改 start/end，不改 id / 节数，不碰 `plans.minutes`。错误在抽屉内红字提示并保留输入：「时间格式要 HH:mm」「结束要晚于开始」「和相邻节重叠了」；成功关抽屉并重渲染，不额外 toast。 |
 | 10.52i | release APK | 选 **B**：主会话 / 用户本人在仓库外生成并备份 keystore、保管密码；**书面授权 P5** 修改 `android/app/build.gradle`（只读环境变量，不写死任何密码，缺变量必须报错退出、不许静默产出未签名包）、`package.json`（加 `android:release`）、`.gitignore`（忽略 `*.jks` / `*.keystore` / `keystore.properties`），由 P5 构建并汇报 APK 路径 / 大小 / SHA-256 / 签名校验。keystore 路径 `C:\Users\HP\dayup-signing\dayup-release.jks`；alias `dayup`；环境变量 `DAYUP_KEYSTORE_FILE`、`DAYUP_KEYSTORE_PASSWORD`、`DAYUP_KEY_ALIAS`、`DAYUP_KEY_PASSWORD`。**注意**：`android:debug` 脚本覆盖了 `GRADLE_USER_HOME=E:\dsh\dayup\.cache\gradle`，release 脚本若沿用同一写法，Gradle **不会**自动读 `C:\Users\HP\.gradle\gradle.properties`——所以只用环境变量注入（或 build.gradle 显式读该文件）。首次保持 `versionCode 1` / `versionName "1.0"`，以后递增。真机安装与验收项 6、7 由主会话复验。 |
+
+### 10.53（2026-12-17 P6 开工前裁决）
+
+> 只补 §9 没写死的接口与边界；导入规则本身仍以 §9 与 §10.8 / 10.33 / 10.49 / 10.52c 为准。执行细节、测试办法见 `P6_HANDOFF.md`。
+
+| # | 议题 | 结论 |
+|---|---|---|
+| 10.53a | P6 范围 | 只做 §9 的文件导入与首启动引导。**不新增「学期 / 周次 / 当前第几周」字段或页面**；「学期」由每门课的 `from / to / except` 表达。数据契约仍是 V1 的五个数组，不改 `store.js`。 |
+| 10.53b | 谁安装两个钩子 | 授权 P6 改 `web/js/main.js` **只加**一行 `import { installIcsImport } from './core/ics.js';`，并在 `router.mount('#app')` 之后、现有 `window.dayupOnboarding` 检查之前加一行 `installIcsImport();`。`installIcsImport` 由 `ics.js` 导出，负责把 `window.dayupImport` 与 `window.dayupOnboarding` 都挂成函数；其它行不动。 |
+| 10.53c | 设置页导入后的刷新 | 授权 P6 给 `web/js/views/settings.js` 做与 `home.refresh()` 同形的纯追加：模块级 `live` 句柄、渲染时赋值、cleanup 清空、导出无参 `refreshSettings()`（已挂载时从 `store.get()` 重绘「今日课表」并返回 `true`；未挂载返回 `false`）；不改已有绘制逻辑、不重建定时器、不动 `handleImport` 里的钩子调用。导入写库成功后 P6 调 `home.refresh()` 和 `refreshSettings()`（两者都可安全调用，返回 `false` 忽略），再给成功 toast。 |
+| 10.53d | 首启动引导的按钮与关闭 | `window.dayupOnboarding` 只在 `settings.onboarded === false && timetable.length === 0` 时动作；用 `ui.confirm` 居中弹窗（title「导入课表」，主按钮「导入课表」，次按钮「先看看」）。**两个按钮、点遮罩、Esc 任一方式关掉都算已处理**：先 `store.update` 把 `onboarded` 置 `true` 并成功落盘；选「导入课表」再调导入流程，选「先看看」/其它关闭方式不打开文件选择。选导入后用户取消文件选择或解析失败，`onboarded` 仍保持 `true`。 |
+| 10.53e | 覆盖确认与冲突确认 | 只要解析出至少一条可导入记录，写入前**总是**先 `ui.confirm`：「导入课表」/「导入会覆盖现有周课表」/ `[取消] [导入]`（即使当前 `timetable` 为空）。随后若冲突格数 N > 0，再弹冲突确认：「导入课表」/「有 N 格和你已排的自习冲突，导入会清掉其中 M 格」/ `[取消] [导入]`。取消任一个都不写库。 |
+| 10.53f | N / M 怎么数 | 冲突只看 `date >= today()` 的现有 plan：新课表若有一节在当天生效、且 `periodId` 相同，这条 plan 就冲突（复用 `util.isFixedActive`）。**N = 冲突 plan 总数（含 `done` / `pending` / `skipped`）；M = 其中会被删除的 `pending + skipped` 条数**。`done` 一条不删；不冲突的 plan 一条不动；过去的 plan 不参与。即使 M = 0，只要 N > 0 仍告知。 |
+| 10.53g | 成功结果的计数 | 「导入 N 门课 / M 个上课节次」：**N = 新课表里不同课名的数量**，**M = 展开跨节后写入 `timetable` 的条目总数**。有事件被跳过时，在同一条成功 toast 末尾补「，跳过 K 条」。没有任何可导入记录就不写库，走「没找到可导入的课表」，不当成功。 |
+| 10.53h | UID 与 DTSTART 矛盾时以哪个为准 | `weekday` 取 `DTSTART` 日期部分的实际星期（`util.weekdayOf(from)`）；UID 第 2 段与它不同时按日期改，例如 10.8 的笔误。**节次不能从 DTSTART 钟点反推**（导出器的时分不可信），起始小节仍取 UID 第 3 段，跨几节才看 `DTEND − DTSTART`。 |
+| 10.53i | 跨节数怎么算 | `N = max(1, round((DTEND − DTSTART) / 95 分钟))`，95 是 ICS 格式换算常量，不随设置页改作息而变。按字面日期 / 钟点算差值，不换算时区；`DTEND` 缺失 / 无效按 1 节。从 UID 映射出的起始大节连续占 N 个大节，最多到 `p7`，超出截断。每条展开记录都带同一份 `weekday / from / to / except / name / room`。 |
+| 10.53j | 文件与错误处理 | 只从本地 `<input type="file" accept=".ics,text/calendar">` 用 `FileReader` 读，不上传、不联网、不调原生桥。缺 `BEGIN:VCALENDAR` 或内容不是 ICS → 「这个文件不是 .ics」；没有可用事件 → 「没找到可导入的课表」；失败都不写库、不刷新、不弹成功 toast。`window.dayupImport` 要防连点重入，取消文件选择后必须能再次打开，所有异步错误在内部接住。 |
 
 ---
 
