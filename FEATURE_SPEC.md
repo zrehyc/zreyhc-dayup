@@ -3,7 +3,7 @@
 > 用途：把「每个部分各自做成什么样」写成可验收的行为细则，P2–P6 执行会话直接对照实现、逐条自检。
 > 定位：本文件**不新增需求**，只把已定需求落细；`V1_SPEC.md` 仍是需求来源。
 > 优先级：本文件第 10、11 节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。
-> 最后更新：2026-12-17（10.51 `home.refresh()`；10.52 P5 裁决；10.53 P6 开工前裁决；P4 / P5 已由用户确认验收通过） ｜ 工作区：`E:\dsh\dayup`
+> 最后更新：2026-12-17（10.51 `home.refresh()`；10.52 P5 裁决；10.53 P6 开工裁决并已据此交付；P1–P6 全部验收通过） ｜ 工作区：`E:\dsh\dayup`
 
 ---
 
@@ -19,9 +19,9 @@
 | 6 | 日程安排页 | P3 | 2 | ✅ 已交付 |
 | 7 | 记录页（柱状图） | P4 | 3、4、5 | ✅ 已交付，用户确认通过 |
 | 8 | 设置页 | P5 | 7 | ✅ 已交付，用户确认通过 |
-| 9 | 导入课表（ICS） | P6 | 9 | ⬜ 未开始；见 `P6_HANDOFF.md` / §10.53 |
+| 9 | 导入课表（ICS） | P6 | 9 | ✅ 已交付；用户确认完成且真机验收成功；交付记录见 `P6_HANDOFF.md` §8 |
 
-**当前事实**：P1–P5 已交付并验收通过，五个页面已是真页面。P6 尚未实现：`settings.js` 里的「导入」目前只有 `window.dayupImport` 钩子入口，`main.js` 目前只有 `window.dayupOnboarding` 的调用空位；下文 §9 是 P6 的目标行为。
+**当前事实**：P1–P6 全部交付并验收通过，五个页面与 ICS 导入均已实现。`web/js/core/ics.js` 的 `installIcsImport()` 已挂上 `window.dayupImport` / `window.dayupOnboarding`；`settings.js` 已有 `refreshSettings()`，导入成功后立即刷新首页与设置页。下文保留需求与验收口径；最终实现与交付记录见 `P6_HANDOFF.md` §8。
 
 ---
 

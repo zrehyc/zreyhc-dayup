@@ -1,7 +1,7 @@
 # dayup · P6 交接说明（ICS 导入）
 
 > 工作包：P6「ICS 导入＋学期」（V1_SPEC 验收项 9）。**「学期」不是新功能**：它只体现在每门固定课的生效日期范围 `from` / `to` 与停课日 `except` 上，不加学期表、周次、当前第几周或新页面。
-> 编写：2026-12-17（顾问）｜ 状态：**P6 未开始，本文件是开工前交接件**。
+> 编写：2026-12-17（顾问）｜ 状态：✅ **P6 已交付，用户确认完成且真机验收成功（2026-12-17）**。§0–§7 是开工前交接原文，留作实现与验收依据；收尾结果见 §8。
 > 依据：`FEATURE_SPEC.md` §9、§10.8、§10.21–10.30、§10.33、§10.38、§10.45、§10.49、§10.51、§10.52c–e、**§10.53（本次新增，P6 接口与边界以它为准）**；`V1_SPEC.md` §2.5、§5、§6.3、§8 验收项 9；`DESIGN.md` §5；`PROJECT_CONVENTIONS.md`；`PROJECT_BRIEF.md`。
 > 工作区：`E:\dsh\dayup`。冲突优先级：`FEATURE_SPEC.md` §10、§11 > 其它章节 > `V1_SPEC.md` > `DESIGN.md` > `PROJECT_CONVENTIONS.md`。本文件不新增业务需求，只把接口、步骤和验收办法落细。
 > 交付纪律：执行会话只写本包代码并自测汇报；**不要自行 commit / 打 tag / push，不改任何 `.md`**。发现规格冲突或必须越界，停下报顾问/用户。
@@ -237,3 +237,21 @@
 4. 改动范围自检、无新依赖 / 网络 / 新存储 key / 未改工程外文件 / 未 commit。
 
 之后由用户 / 主会话做真机验收项 9；全过后才 commit、打 `p6-done`，push 由用户自己 PowerShell 执行。
+
+---
+
+## 8. 交付记录（2026-12-17 收尾）
+
+- **结论**：P6 已完成；用户明确确认 P6 完成、真机验收成功（验收项 9）。本记录按用户验收结论归档，不补造未提供的设备日志、截图或逐步测试结果。
+- **代码改动（顾问只读核对）**：
+  - 新建 `web/js/core/ics.js`（15,922 字节）：纯解析 `parseIcs`、本地文件选择与 FileReader、首启引导、覆盖 / 冲突确认、单次原子写入、首页 / 设置页刷新、两个钩子的安装与错误兜底；
+  - `web/js/main.js` 仅 +2 行：import `installIcsImport`，在 `router.mount('#app')` 后、现有引导检查前调用；
+  - `web/js/views/settings.js` 仅 +10 行：模块级 `live`、挂载赋值 / cleanup 清空、导出 `refreshSettings()`；原有逻辑未改。
+  - 未改 `store.js` / `util.js` / `ui.js` / `router.js`、CSS、`index.html`、`android/`、依赖或既有文档；收尾前工作区只有上述三个代码路径有改动。
+- **最终留档 APK（本次收尾检查到的最新构建，debug）**：
+  - 路径：`android/app/build/outputs/apk/debug/app-debug.apk`
+  - 大小：4,606,839 字节；构建时间：2026-12-17 22:27:58
+  - SHA-256：`64F96D2EEA6E28CCCF347318250447E1FCEE738BFEA9BFC2397A6C6612739305`
+  - 只读检查包内资产：`assets/public/js/core/ics.js`（含 `installIcsImport` 与 `refreshSettings`）、`assets/public/js/main.js`（含 `installIcsImport`）、`assets/public/js/views/settings.js`（含 `refreshSettings`）。这是含 P6 代码的新 debug 包，不是 P5 时的旧包。
+- **release 说明**：收尾时 `android/app/build/outputs/apk/` 下只看到 `debug`，未看到 `release` 产物；本次收尾没有构建或签名 APK。若以后要改用正式 release 包，需要从同一代码重新构建并校验签名；与 debug 签名不同，切换安装通常要卸载并清空 App 本地数据，先自行决定是否保留现有记录。此条不改变 P6 验收项 9 已由用户确认通过、也不改变 P5 已由用户确认验收通过的记录。
+- **收尾动作**：业务代码 + 交接／状态文档由顾问提交到 `main`，并在收尾提交上打 `p6-done`；`p6-done` 与提交需要用户自己 `git push origin main p6-done` 才到远端。既有 `p1-done`～`p5-done` 未移动。

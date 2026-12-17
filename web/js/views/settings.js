@@ -23,6 +23,7 @@ const PERIOD_OPTIONS = DEFAULT_PERIODS.map((period, index) => ({
   id: period.id,
   label: `${sectionLabel(index)} 节`,
 }));
+let live = null; // 已挂载设置页的刷新句柄（refreshSettings() 用，cleanup 时置空）
 
 function ensureStyle() {
   if (document.getElementById(CSS_ID)) return;
@@ -586,11 +587,20 @@ export function renderSettings(container) {
   paintCourses();
   timer = setInterval(checkTick, 60000);
   document.addEventListener('visibilitychange', onVisibility);
+  live = paintCourses;
 
   return () => {
     disposed = true;
     clearInterval(timer);
     timer = 0;
     document.removeEventListener('visibilitychange', onVisibility);
+    live = null;
   };
+}
+
+/** 公开刷新：已挂载时从 store.get() 重绘今日课表并返回 true；未挂载返回 false */
+export function refreshSettings() {
+  if (!live) return false;
+  live();
+  return true;
 }
